@@ -1,0 +1,20 @@
+# Dependencies and packages
+node_modules/
+.pnp
+.pnp.js
+
+# Environment and local settings
+.env
+.env*.local
+*.local
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Cache and build
+__pycache__/
+*.py[cod]
+.temp/
+dist/
+build/
