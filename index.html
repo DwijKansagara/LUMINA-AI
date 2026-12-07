@@ -39,14 +39,33 @@
 
   <main id="main">
     <section class="hero" id="experiment">
-      <p class="eyebrow">Browser interaction prototype / 2026</p>
-      <h1>Control audio with a trained voice or camera model.</h1>
-      <p class="intro">LUMINA loads model files from this repository and processes microphone or camera input in your browser. Access begins only after you select a mode and approve the browser permission.</p>
-      <div class="actions">
-        <button id="voiceAiBtn" class="primary" type="button">Start voice mode</button>
-        <button id="cameraAiBtn" type="button">Start camera mode</button>
-        <button id="stopAiBtn" type="button">Stop active mode</button>
-        <button id="captureBtn" type="button">Save camera snapshot</button>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Browser interaction prototype / 2026</p>
+          <h1>Control audio with a trained voice or camera model.</h1>
+          <p class="intro">LUMINA loads model files from this repository and processes microphone or camera input in your browser. Access begins only after you select a mode and approve the browser permission.</p>
+          <div class="actions">
+            <button id="voiceAiBtn" class="primary" type="button">Start voice mode</button>
+            <button id="cameraAiBtn" type="button">Start camera mode</button>
+            <button id="stopAiBtn" type="button">Stop active mode</button>
+            <button id="captureBtn" type="button">Save camera snapshot</button>
+          </div>
+        </div>
+        <div class="hero-stage" id="luminaHairline" aria-hidden="true">
+          <svg class="lumina-hairline" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="130,36 226,84 130,132 34,84" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.45" />
+            <polygon points="130,54 206,92 130,130 54,92" stroke="#d3f36b" stroke-width="1.5" stroke-linejoin="round" opacity="0.85" />
+            <ellipse cx="130" cy="92" rx="28" ry="15" stroke="#d3f36b" stroke-width="1.5" />
+            <g class="lumina-bars" stroke="#d3f36b" stroke-width="2" stroke-linecap="round">
+              <line x1="94" y1="158" x2="94" y2="142" data-bar="0" />
+              <line x1="112" y1="158" x2="112" y2="132" data-bar="1" />
+              <line x1="130" y1="158" x2="130" y2="124" data-bar="2" />
+              <line x1="148" y1="158" x2="148" y2="136" data-bar="3" />
+              <line x1="166" y1="158" x2="166" y2="144" data-bar="4" />
+            </g>
+            <polyline points="34,126 130,174 226,126" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" />
+          </svg>
+        </div>
       </div>
     </section>
 

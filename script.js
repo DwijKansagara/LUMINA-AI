@@ -310,10 +310,33 @@ window.addEventListener("beforeunload", () => {
 
 checkBrowserSupport();
 
+const hairlineStage = document.getElementById("luminaHairline");
+const hairlineSvg = hairlineStage?.querySelector(".lumina-hairline");
+const hairlineBars = hairlineStage ? Array.from(hairlineStage.querySelectorAll(".lumina-bars line")) : [];
+const motionAllowed = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+if (hairlineStage && hairlineSvg && motionAllowed) {
+  const baseHeights = [142, 132, 124, 136, 144];
+  hairlineStage.addEventListener("pointermove", event => {
+    const rect = hairlineStage.getBoundingClientRect();
+    const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    hairlineSvg.style.transform = `perspective(520px) rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
+    hairlineBars.forEach((bar, idx) => {
+      const wave = Math.sin(nx * 2.2 + idx * 0.9) * 10 - ny * 6;
+      bar.setAttribute("y2", String(Math.round(baseHeights[idx] - Math.abs(wave))));
+    });
+  });
+  hairlineStage.addEventListener("pointerleave", () => {
+    hairlineSvg.style.transform = "";
+    hairlineBars.forEach((bar, idx) => bar.setAttribute("y2", String(baseHeights[idx])));
+  });
+}
+
 const revealItems = document.querySelectorAll(
-  ".hero > *, .status-grid article, .monitor-copy, .camera-box, .privacy > *"
+  ".hero-copy > *, .hero-stage, .status-grid article, .monitor-copy, .camera-box, .privacy > *"
 );
-if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+if (motionAllowed && "IntersectionObserver" in window) {
   document.documentElement.classList.add("reveal-ready");
   revealItems.forEach(item => item.classList.add("reveal-item"));
   const revealObserver = new IntersectionObserver(entries => {
