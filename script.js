@@ -66,7 +66,9 @@ const music = {
     });
   },
   pause() {
-    this.oscillators.forEach(oscillator => oscillator.stop());
+    this.oscillators.forEach(oscillator => {
+      try { oscillator.stop(); } catch {}
+    });
     this.oscillators = [];
     if (this.gain) this.gain.disconnect();
     this.gain = null;
@@ -150,7 +152,10 @@ async function stopActiveMode({ announce = true } = {}) {
   cameraMusicPlaying = false;
   music.pause();
 
-  elements.webcam.innerHTML = '<p class="camera-empty">Camera preview appears here after permission is granted.</p>';
+  const emptyPreview = document.createElement("p");
+  emptyPreview.className = "camera-empty";
+  emptyPreview.textContent = "Camera preview appears here after permission is granted.";
+  elements.webcam.replaceChildren(emptyPreview);
   elements.cameraBox.classList.remove("active");
   setStatus("NONE");
   if (announce) addTerminalMessage("Active mode stopped.");
